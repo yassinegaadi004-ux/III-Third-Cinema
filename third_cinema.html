@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Third Cinema — Cinema of Liberation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0b;
+    --paper: #f4f0e8;
+    --red: #c1280f;
+    --gold: #b8860b;
+    --cream: #ede8d8;
+    --muted: #5a5650;
+    --border: rgba(13,13,11,0.15);
+    --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: var(--grain);
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(244,240,232,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-logo span { color: var(--red); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+  nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--red); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--red);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--red); }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+  .hero-right {
+    position: relative;
+    background: var(--ink);
+    display: flex;
+    align-items: flex-end;
+    padding: 4rem;
+    overflow: hidden;
+  }
+  .hero-film-strip {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+  }
+  .film-row {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+  }
+  .film-frame {
+    flex: 1;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .film-sprocket-left, .film-sprocket-right {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 32px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    background: var(--ink);
+    gap: 6px;
+    padding: 12px 0;
+  }
+  .film-sprocket-left { left: 0; border-right: 1px solid rgba(255,255,255,0.12); }
+  .film-sprocket-right { right: 0; border-left: 1px solid rgba(255,255,255,0.12); }
+  .sprocket-hole {
+    width: 16px;
+    height: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .hero-manifesto {
+    position: relative;
+    z-index: 4;
+    color: var(--paper);
+    max-width: 380px;
+  }
+  .hero-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+  .hero-quote-attr {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.5);
+  }
+  .hero-quote-attr span { color: var(--red); }
+
+  /* TICKER */
+  .ticker {
+    background: var(--red);
+    color: var(--paper);
+    padding: 0.6rem 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 0;
+    animation: ticker 40s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0 3rem;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+  .ticker-item::before {
+    content: '✦';
+    margin-right: 3rem;
+    opacity: 0.6;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 2; }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--red);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  h2 em { font-style: italic; color: var(--red); }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* MANIFESTOS */
+  .manifestos {
+    padding: 8rem 4rem;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+  .manifestos-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    align-items: end;
+  }
+  .manifestos-intro {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .manifesto-card {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .manifesto-card:nth-child(3n) { border-right: none; }
+  .manifesto-card:nth-last-child(-n+3) { border-bottom: none; }
+  .manifesto-card:hover { background: var(--ink); color: var(--paper); }
+  .manifesto-card:hover .manifesto-year,
+  .manifesto-card:hover .manifesto-author,
+  .manifesto-card:hover .manifesto-excerpt { color: rgba(244,240,232,0.6); }
+  .manifesto-card:hover .manifesto-title { color: var(--paper); }
+  .manifesto-year {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .manifesto-country {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border);
+  }
+  .manifesto-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+  .manifesto-author {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+  .manifesto-excerpt {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* THREE CINEMAS */
+  .three-cinemas {
+    padding: 8rem 4rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .three-cinemas .section-label { color: rgba(244,240,232,0.4); }
+  .three-cinemas .section-label::before { background: rgba(244,240,232,0.3); }
+  .three-cinemas h2 { color: var(--paper); margin-bottom: 4rem; }
+  .three-cinemas h2 em { color: var(--red); }
+  .cinema-compare {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.08);
+  }
+  .cinema-block {
+    background: var(--ink);
+    padding: 3rem 2.5rem;
+    position: relative;
+  }
+  .cinema-block.featured {
+    background: var(--red);
+  }
+  .cinema-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 1.5rem;
+  }
+  .cinema-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+  .cinema-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    opacity: 0.7;
+    margin-bottom: 2rem;
+  }
+  .cinema-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cinema-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    opacity: 0.7;
+  }
+  .cinema-block.featured .cinema-tag {
+    border-color: rgba(255,255,255,0.4);
+    opacity: 0.9;
+  }
+
+  /* PRINCIPLES */
+  .principles {
+    padding: 8rem 4rem;
+    background: var(--paper);
+  }
+  .principles-header {
+    max-width: 640px;
+    margin-bottom: 5rem;
+  }
+  .principles-header p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-top: 1.5rem;
+    line-height: 1.8;
+  }
+  .principles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .principle-item {
+    padding: 3rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+  }
+  .principle-item:nth-child(2n) { border-right: none; }
+  .principle-item:nth-last-child(-n+2) { border-bottom: none; }
+  .principle-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--red);
+    opacity: 0.4;
+    line-height: 1;
+    padding-top: 0.2rem;
+  }
+  .principle-content h3 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 0.75rem;
+  }
+  .principle-content p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* FILMMAKERS */
+  .filmmakers {
+    padding: 8rem 4rem;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+  .filmmakers h2 { margin-bottom: 4rem; }
+  .filmmakers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .filmmaker-card {
+    padding: 2rem 1.8rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .filmmaker-card:nth-child(4n) { border-right: none; }
+  .filmmaker-card:nth-last-child(-n+4) { border-bottom: none; }
+  .filmmaker-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--paper);
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.05em;
+  }
+  .filmmaker-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .filmmaker-country {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+  .filmmaker-bio {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* MANIFESTO FULL TEXT */
+  .full-text {
+    padding: 8rem 4rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .full-text-inner {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .full-text-sidebar { position: sticky; top: 120px; align-self: start; }
+  .full-text-sidebar h2 { color: var(--paper); font-size: 2rem; margin-bottom: 1.5rem; }
+  .full-text-sidebar h2 em { color: var(--red); }
+  .sidebar-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(244,240,232,0.4);
+    line-height: 2;
+    text-transform: uppercase;
+  }
+  .sidebar-meta strong {
+    color: rgba(244,240,232,0.7);
+    font-weight: 500;
+  }
+  .full-text-body blockquote {
+    border-left: 3px solid var(--red);
+    padding-left: 2rem;
+    margin: 2.5rem 0;
+  }
+  .full-text-body blockquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: rgba(244,240,232,0.85);
+  }
+  .full-text-body p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: rgba(244,240,232,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .full-text-body h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin: 3rem 0 1.5rem;
+    font-weight: 400;
+  }
+
+  /* GLOBAL MOVEMENT */
+  .global {
+    padding: 8rem 4rem;
+    background: var(--paper);
+  }
+  .global-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 5rem;
+  }
+  .global-desc {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .regions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .region-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+  .region-flag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+  .region-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .region-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .region-films {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .region-film-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  /* SUBMIT */
+  .submit {
+    padding: 8rem 4rem;
+    background: var(--red);
+    color: var(--paper);
+    text-align: center;
+  }
+  .submit .section-label { color: rgba(244,240,232,0.5); justify-content: center; }
+  .submit .section-label::before { background: rgba(244,240,232,0.4); }
+  .submit h2 { color: var(--paper); margin-bottom: 1.5rem; }
+  .submit p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+  .submit-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .submit-form input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+  }
+  .submit-form input::placeholder { color: rgba(244,240,232,0.5); }
+  .submit-form button {
+    padding: 1rem 1.5rem;
+    background: var(--paper);
+    color: var(--red);
+    border: none;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .submit-form button:hover { background: var(--ink); color: var(--paper); }
+
+  /* RESOURCES */
+  .resources {
+    padding: 8rem 4rem;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+  .resources h2 { margin-bottom: 4rem; }
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .resource-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: var(--paper);
+  }
+  .resource-type {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+  .resource-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .resource-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(244,240,232,0.5);
+    padding: 4rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 1rem;
+  }
+  .footer-brand em { color: var(--red); font-style: italic; }
+  .footer-tagline {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    max-width: 280px;
+  }
+  .footer-col h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.4);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.7rem; }
+  .footer-col a {
+    text-decoration: none;
+    color: rgba(244,240,232,0.5);
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--red); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    animation: fadeInUp 0.8s ease both;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+
+  /* DIVIDERS */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2rem 0;
+    opacity: 0.2;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--ink); }
+  .divider-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--ink);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* LARGE QUOTE SECTION */
+  .quote-break {
+    padding: 6rem 4rem;
+    background: var(--paper);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .quote-break blockquote {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .quote-break blockquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 2rem;
+    color: var(--ink);
+  }
+  .quote-break blockquote cite {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-style: normal;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>III</span> — Third Cinema Network</div>
+  <ul>
+    <li><a href="#manifestos">Manifestos</a></li>
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#filmmakers">Filmmakers</a></li>
+    <li><a href="#global">Global Movement</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#submit" class="btn-primary" style="padding: 0.5rem 1.2rem;">Submit Work</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Cinema as Liberation</div>
+    <h1>A <em>Cinema</em><br>Against the<br>Empire</h1>
+    <p class="hero-sub">
+      A platform for filmmakers who practice the radical tradition of Third Cinema — collective, decolonial, politically engaged cinema that refuses the spectacle of Hollywood and the elitism of European art-house.
+    </p>
+    <div class="hero-cta">
+      <a href="#manifestos" class="btn-primary">Read the Manifestos</a>
+      <a href="#submit" class="btn-outline">Submit Your Film</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-film-strip">
+      <div class="film-sprocket-left">
+        <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+        <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+        <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+        <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      </div>
+      <div class="film-row" style="background: rgba(193,40,15,0.12);"></div>
+      <div class="film-row" style="background: rgba(255,255,255,0.03);"></div>
+      <div class="film-row" style="background: rgba(193,40,15,0.06);"></div>
+      <div class="film-row" style="background: rgba(255,255,255,0.02);"></div>
+      <div class="film-row" style="background: rgba(193,40,15,0.1);"></div>
+      <div class="film-row" style="background: rgba(255,255,255,0.04);"></div>
+      <div class="film-row" style="background: rgba(193,40,15,0.08);"></div>
+      <div class="film-row" style="background: rgba(255,255,255,0.02);"></div>
+      <div class="film-sprocket-right">
+        <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+        <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+        <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+        <div class="sprocket-hole"></div><div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+      </div>
+    </div>
+    <div class="hero-manifesto">
+      <p class="hero-quote">"The cinema of our countries shares the same general characteristics of this superstructure. It presents us with a false image of both society and our people. The first positive step is to provide such an image."</p>
+      <p class="hero-quote-attr"><span>Fernando Birri</span> — Cinema and Underdevelopment, 1962</p>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Imperfect Cinema</span>
+    <span class="ticker-item">Aesthetics of Hunger</span>
+    <span class="ticker-item">Towards Liberation</span>
+    <span class="ticker-item">Against Hollywood</span>
+    <span class="ticker-item">Cinema Novo</span>
+    <span class="ticker-item">Cine Liberación</span>
+    <span class="ticker-item">Pan-African Cinema</span>
+    <span class="ticker-item">Collective Filmmaking</span>
+    <span class="ticker-item">Decolonize the Screen</span>
+    <span class="ticker-item">Revolutionary Consciousness</span>
+    <span class="ticker-item">Against Surplus Value Cinema</span>
+    <span class="ticker-item">The Hour of the Furnaces</span>
+    <!-- duplicate for loop -->
+    <span class="ticker-item">Imperfect Cinema</span>
+    <span class="ticker-item">Aesthetics of Hunger</span>
+    <span class="ticker-item">Towards Liberation</span>
+    <span class="ticker-item">Against Hollywood</span>
+    <span class="ticker-item">Cinema Novo</span>
+    <span class="ticker-item">Cine Liberación</span>
+    <span class="ticker-item">Pan-African Cinema</span>
+    <span class="ticker-item">Collective Filmmaking</span>
+    <span class="ticker-item">Decolonize the Screen</span>
+    <span class="ticker-item">Revolutionary Consciousness</span>
+    <span class="ticker-item">Against Surplus Value Cinema</span>
+    <span class="ticker-item">The Hour of the Furnaces</span>
+  </div>
+</div>
+
+<!-- MANIFESTOS -->
+<section class="manifestos" id="manifestos">
+  <div class="manifestos-header">
+    <div>
+      <div class="section-label">Foundational Texts</div>
+      <h2>The <em>Manifestos</em></h2>
+    </div>
+    <p class="manifestos-intro">
+      More manifestos have been written about Third Cinema than about any other movement in film history. These founding documents — produced across Latin America, Africa, the Caribbean, and the Arab world — form the theoretical backbone of a cinema of liberation. They are weapons as much as they are aesthetic statements.
+    </p>
+  </div>
+  <div class="manifesto-grid">
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1961 <span class="manifesto-country">Mexico</span></div>
+      <div class="manifesto-title">Manifesto of the New Cinema Group</div>
+      <div class="manifesto-author">El Grupo Nuevo Cine — De la Colina, Elizondo, García Riera et al.</div>
+      <p class="manifesto-excerpt">Argues for cinema as a means of personal and national expression, demanding that Mexican audiences encounter emerging world cinemas and that freedom of expression in all aesthetics, moral and political points of view be defended.</p>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1962 <span class="manifesto-country">Argentina</span></div>
+      <div class="manifesto-title">Cinema and Underdevelopment</div>
+      <div class="manifesto-author">Fernando Birri</div>
+      <p class="manifesto-excerpt">The founding text of the Santa Fe Documentary School argues for a cinema of working classes that is "realist, critical, and popular," calling for a new cinema that brings consciousness, clarifies, and awakens the revolutionary consciousness of the underdeveloped peoples of Latin America.</p>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1965 <span class="manifesto-country">Brazil</span></div>
+      <div class="manifesto-title">The Aesthetics of Hunger</div>
+      <div class="manifesto-author">Glauber Rocha</div>
+      <p class="manifesto-excerpt">Rocha's incendiary statement of principles for Cinema Novo declares that hunger is not merely a symptom but the essence of Latin American society. "The most noble cultural manifestation of hunger is violence" — only a culture of hunger can undermine and destroy colonial structures.</p>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1969 <span class="manifesto-country">Cuba</span></div>
+      <div class="manifesto-title">For an Imperfect Cinema</div>
+      <div class="manifesto-author">Julio García Espinosa</div>
+      <p class="manifesto-excerpt">Argues that "perfect cinema — technically and artistically masterful — is almost always reactionary cinema." Espinosa calls for a cinema that foregrounds process over polished analysis, democratizing authorship and dissolving the filmmaker/spectator hierarchy entirely.</p>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1969 <span class="manifesto-country">Argentina</span></div>
+      <div class="manifesto-title">Towards a Third Cinema</div>
+      <div class="manifesto-author">Fernando Solanas & Octavio Getino</div>
+      <p class="manifesto-excerpt">The foundational text that coins "Third Cinema," opposing it to Hollywood (First Cinema) and European art cinema (Second Cinema). Calls for exhibition and distribution practices that break from capitalist spectatorship, positioning documentary as the main basis of revolutionary filmmaking.</p>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1970s <span class="manifesto-country">Québec</span></div>
+      <div class="manifesto-title">Cinema: Another Face of Colonised Québec</div>
+      <div class="manifesto-author">Association professionnelle des cinéastes du Québec</div>
+      <p class="manifesto-excerpt">Demonstrates how the dominance of American cinema and international capitalism marginalizes the possibility of producing films that reflect the lives of Québécois people, extending the decolonial framework of Fanon and Memmi into the first world.</p>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1975 <span class="manifesto-country">Niger</span></div>
+      <div class="manifesto-title">Niamey Manifesto of African Filmmakers</div>
+      <div class="manifesto-author">Pan-African Film Collective</div>
+      <p class="manifesto-excerpt">Codifies the problems facing African cinema and outlines the goals and need for a pan-African cinema that reflects the lived experiences of Africans and the African diaspora — one that refuses Eurocentric modes of representation and distribution entirely.</p>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1982 <span class="manifesto-country">UK / Palestine</span></div>
+      <div class="manifesto-title">Black Independent Filmmaking</div>
+      <div class="manifesto-author">The Black Audio Film Collective</div>
+      <p class="manifesto-excerpt">A statement outlining a Black-British filmmaking practice, addressing the need for a cinema that contends with the Black British experience — insisting on the political and aesthetic necessity of collective, autonomous media production outside mainstream institutions.</p>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="manifesto-year">1970s <span class="manifesto-country">Palestine</span></div>
+      <div class="manifesto-title">Palestinian Cinema Group Manifesto</div>
+      <div class="manifesto-author">Palestinian Cinema Group</div>
+      <p class="manifesto-excerpt">Addresses the dire need for an independent and revolutionary form of cinema practice working hand in hand with the Palestinian Liberation Organisation — asserting cinema as a weapon in the struggle for national liberation and self-determination.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- LARGE QUOTE -->
+<div class="quote-break">
+  <blockquote>
+    <p>"Wherever there is a filmmaker prepared to film the truth and to oppose the hypocrisy and repression of intellectual censorship, there will be the living spirit of Cinema Novo."</p>
+    <cite>Glauber Rocha — The Aesthetics of Hunger, 1965</cite>
+  </blockquote>
+</div>
+
+<!-- THREE CINEMAS -->
+<section class="three-cinemas" id="framework">
+  <div class="section-label">Theoretical Framework</div>
+  <h2>Three <em>Cinemas</em>,<br>One Struggle</h2>
+  <p style="color:rgba(244,240,232,0.55); max-width:640px; margin: 1.5rem 0 4rem; font-size:1rem; line-height:1.8;">Solanas and Getino's 1969 manifesto drew a map of world cinema that reordered the entire field. Understanding this taxonomy is essential to understanding Third Cinema's radical proposition.</p>
+  <div class="cinema-compare">
+    <div class="cinema-block">
+      <div class="cinema-num">Cinema I — First World</div>
+      <div class="cinema-title">Hollywood Cinema</div>
+      <p class="cinema-desc">The dominant model of industrial cinema — owned and distributed by the United States — functioning as a consumer good that serves the ideological interests of global capital. Entertainment as mystification, effect without cause, anti-historicism.</p>
+      <div class="cinema-tags">
+        <span class="cinema-tag">Spectacle</span>
+        <span class="cinema-tag">Commodity</span>
+        <span class="cinema-tag">Auteur myth</span>
+        <span class="cinema-tag">Mass consumption</span>
+      </div>
+    </div>
+    <div class="cinema-block">
+      <div class="cinema-num">Cinema II — European</div>
+      <div class="cinema-title">Art Cinema</div>
+      <p class="cinema-desc">The European "new waves" and art cinema tradition — characterized by the celebration of the director as auteur. Though often critical of commercial cinema, it remains elitist in its address, serving a bourgeois minority rather than the people.</p>
+      <div class="cinema-tags">
+        <span class="cinema-tag">Auteurism</span>
+        <span class="cinema-tag">European waves</span>
+        <span class="cinema-tag">Festival circuit</span>
+        <span class="cinema-tag">Elitist reception</span>
+      </div>
+    </div>
+    <div class="cinema-block featured">
+      <div class="cinema-num">Cinema III — Liberation</div>
+      <div class="cinema-title">Third Cinema</div>
+      <p class="cinema-desc">A cinema of decolonisation that turns its back on — and actively opposes — the System. Collective in authorship, political in purpose, radical in distribution. Prioritizes documentary and refuses the dominant modes of capitalist spectatorship.</p>
+      <div class="cinema-tags">
+        <span class="cinema-tag">Collective authorship</span>
+        <span class="cinema-tag">Documentary realism</span>
+        <span class="cinema-tag">Political engagement</span>
+        <span class="cinema-tag">Counter-distribution</span>
+        <span class="cinema-tag">Decolonization</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="principles" id="principles">
+  <div class="principles-header">
+    <div class="section-label">Core Principles</div>
+    <h2>What Third<br><em>Cinema</em> Demands</h2>
+    <p>These are not aesthetic preferences. They are political positions — obligations extracted from the manifestos and carried forward by filmmakers who understand cinema as inseparable from the struggle for liberation.</p>
+  </div>
+  <div class="principles-grid">
+    <div class="principle-item">
+      <div class="principle-num">01</div>
+      <div class="principle-content">
+        <h3>Reject the cult of the auteur</h3>
+        <p>Third Cinema disavows the director-as-genius model. Cinema is a collective practice. The film belongs to the movement, the community, the struggle — not to a single creative ego seeking festival prizes.</p>
+      </div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-num">02</div>
+      <div class="principle-content">
+        <h3>Embrace imperfection</h3>
+        <p>As Espinosa argued, "perfect cinema is almost always reactionary cinema." Technical mastery in service of the status quo is a form of complicity. The aesthetics of the work must reflect the material conditions of its production.</p>
+      </div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-num">03</div>
+      <div class="principle-content">
+        <h3>Film for the people, not for the festival</h3>
+        <p>Third Cinema is made for a working-class audience — urban, rural, peasant. The audience is not an abstraction or a market demographic. It is the subject of the film and its intended agent of transformation.</p>
+      </div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-num">04</div>
+      <div class="principle-content">
+        <h3>Distribution is political action</h3>
+        <p>Birri and Solanas insisted that exhibition and distribution are inseparable from production. Cinema must reach trade unions, schools, neighbourhood associations, countryside — not just commercial theatres controlled by colonial capital.</p>
+      </div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-num">05</div>
+      <div class="principle-content">
+        <h3>Documentary realism over narrative escape</h3>
+        <p>Reality must be filmed as it is — not as ideology would have us believe it to be. Solanas and Getino called documentary "the main basis of revolutionary filmmaking." To film the reality of underdevelopment is to refuse it.</p>
+      </div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-num">06</div>
+      <div class="principle-content">
+        <h3>The film as a weapon and a question</h3>
+        <p>Third Cinema is not interested in providing answers. It poses problems. It disturbs, worries, shocks. It awakens consciousness. It transforms spectators into agents. Every screening is an act of political education.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILMMAKERS -->
+<section class="filmmakers" id="filmmakers">
+  <div class="section-label">Key Figures</div>
+  <h2>The <em>Filmmakers</em></h2>
+  <div class="filmmakers-grid">
+
+    <div class="filmmaker-card">
+      <div class="filmmaker-avatar">FB</div>
+      <div class="filmmaker-name">Fernando Birri</div>
+      <div class="filmmaker-country">Argentina</div>
+      <p class="filmmaker-bio">Founder of the Santa Fe Documentary School. Pioneered the concept of a "realist, critical and popular" cinema for Latin America. His work on underdevelopment prefigured the entire Third Cinema movement.</p>
+    </div>
+
+    <div class="filmmaker-card">
+      <div class="filmmaker-avatar">GR</div>
+      <div class="filmmaker-name">Glauber Rocha</div>
+      <div class="filmmaker-country">Brazil</div>
+      <p class="filmmaker-bio">Director of <em>Black God, White Devil</em> (1964) and theorist of the aesthetics of hunger. His films and writings fused Fanon's anticolonial philosophy with a uniquely Brazilian cinematic vision of violence and liberation.</p>
+    </div>
+
+    <div class="filmmaker-card">
+      <div class="filmmaker-avatar">JE</div>
+      <div class="filmmaker-name">Julio García Espinosa</div>
+      <div class="filmmaker-country">Cuba</div>
+      <p class="filmmaker-bio">Author of <em>For an Imperfect Cinema</em> — a foundational argument for breaking down the barrier between film professional and film spectator, insisting on the democratization of cinema authorship through the Cuban Revolution.</p>
+    </div>
+
+    <div class="filmmaker-card">
+      <div class="filmmaker-avatar">FS</div>
+      <div class="filmmaker-name">Fernando Solanas</div>
+      <div class="filmmaker-country">Argentina</div>
+      <p class="filmmaker-bio">Co-director of <em>The Hour of the Furnaces</em> (1968) and co-author of "Towards a Third Cinema." Together with Getino, he forged the theoretical and practical framework for a cinema of liberation against Hollywood and neocolonialism.</p>
+    </div>
+
+    <div class="filmmaker-card">
+      <div class="filmmaker-avatar">OG</div>
+      <div class="filmmaker-name">Octavio Getino</div>
+      <div class="filmmaker-country">Argentina</div>
+      <p class="filmmaker-bio">Co-founder of the Cine Liberación collective. With Solanas, argued for exhibition practices outside the capitalist system — in trade unions, schools, and mobile units — as a form of political action inseparable from making films.</p>
+    </div>
+
+    <div class="filmmaker-card">
+      <div class="filmmaker-avatar">JS</div>
+      <div class="filmmaker-name">Jorge Sanjinés</div>
+      <div class="filmmaker-country">Bolivia</div>
+      <p class="filmmaker-bio">Founder of the Ukamau Group and director of <em>Blood of the Condor</em> (1969). Developed an indigenous cinema rooted in the culture and struggles of Andean communities, moving beyond European models entirely.</p>
+    </div>
+
+    <div class="filmmaker-card">
+      <div class="filmmaker-avatar">MH</div>
+      <div class="filmmaker-name">Med Hondo</div>
+      <div class="filmmaker-country">Mauritania / France</div>
+      <p class="filmmaker-bio">African-born French filmmaker who argued for a cinema that reflects the lived experiences of Africans and the African diaspora. His work exposed the structural racism of European cultural institutions and the necessity of an autonomous African cinema.</p>
+    </div>
+
+    <div class="filmmaker-card">
+      <div class="filmmaker-avatar">JA</div>
+      <div class="filmmaker-name">John Akomfrah</div>
+      <div class="filmmaker-country">UK / Ghana</div>
+      <p class="filmmaker-bio">Co-founder of the Black Audio Film Collective, whose <em>Handsworth Songs</em> (1986) became a landmark of Black British filmmaking. His work meditates on diaspora, memory, and the politics of cinematic representation.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FULL MANIFESTO TEXT EXCERPT -->
+<section class="full-text" id="manifesto-text">
+  <div class="full-text-inner">
+    <div class="full-text-sidebar">
+      <div class="section-label" style="color:rgba(244,240,232,0.35);"><span style="display:block;width:40px;height:1px;background:rgba(244,240,232,0.3);"></span> Primary Source</div>
+      <h2><em>Towards</em> a Third Cinema</h2>
+      <div class="sidebar-meta">
+        <br>
+        <strong>Authors</strong><br>
+        Fernando Solanas<br>
+        Octavio Getino<br><br>
+        <strong>Origin</strong><br>
+        Argentina, 1969<br><br>
+        <strong>First published</strong><br>
+        Tricontinental (Cuba) No. 13<br><br>
+        <strong>Context</strong><br>
+        Written during the<br>
+        production of<br>
+        <em>The Hour of the Furnaces</em><br><br>
+        <strong>Significance</strong><br>
+        Coins the term<br>
+        "Third Cinema"<br><br>
+      </div>
+    </div>
+    <div class="full-text-body">
+      <h3>Opening Declaration</h3>
+      <p>Just a short time ago it would have seemed like a Quixotic adventure in the colonised, neocolonised, or even the imperialist nations themselves to make any attempt to create films of decolonisation that turned their back on or actively opposed the System.</p>
+      <p>Until recently, film had been synonymous with spectacle or entertainment: in a word, it was one more consumer good. At best, films succeeded in bearing witness to the decay of bourgeois values and testifying to social injustice. As a rule, films only dealt with effect, never with cause; it was cinema of mystification or anti-historicism. It was surplus value cinema. Caught up in these conditions, films — the most valuable tool of communication of our times — were destined to satisfy only the ideological and economic interests of the owners of the film industry, the lords of the world film market, the great majority of whom were from the United States.</p>
+
+      <blockquote>
+        <p>"Was it possible to overcome this situation? How could the problem of turning out liberating films be approached when costs came to several thousand dollars and the distribution and exhibition channels were in the hands of the enemy?"</p>
+      </blockquote>
+
+      <h3>On Collective Cinema Practice</h3>
+      <p>The camera is the inexhaustible expropriator of image-weapons; the projector, a gun that can shoot 24 frames per second. Every militant film is a call to action. It is a film whose every sequence, every frame, is formulated as the most important thing in the world — because it is, at that point, the most important thing in the world.</p>
+      <p>To the extent that it is a call to action, a call to combat, every film of this kind is part of a system of communication and information. It is not a work of art that rises above its time, distilling eternity. On the contrary, it is a film that speaks to the people it was made for — a film that is consumed and replaced; consumed and made again.</p>
+
+      <h3>The Three Cinemas Defined</h3>
+      <p>We distinguish three kinds of filmmaking, which we label, for the sake of this analysis, First, Second, and Third Cinema.</p>
+      <p>The first is that which, deliberately or not, fulfils the function of a system that demands, for its conservation, the systematic deformation of man. The second is the cinema of some author who believes that, within the System, expressing himself is sufficient. The third is the cinema that recognises in that struggle the noblest objective of filmmaking, in that it seeks the systematic perfection of its techniques as a tool of liberation.</p>
+
+      <blockquote>
+        <p>"There is no neutrality in cinema. The silence of a camera is complicity. To pretend to stand outside ideology is itself the most ideologically saturated of positions."</p>
+      </blockquote>
+
+      <h3>On Distribution as Liberation</h3>
+      <p>The moment has come not only to oblige the "commercial" circuits to carry national films, but also to set up "independent" circuits in trade unions, schools, neighbourhood associations, sports centres and in the countryside through mobile projection units — a circuit based in existing grass-roots organisations, where films can be shown which, because they are openly didactic or ideologically progressive, come up against the greatest resistance from "commercial" distributors and exhibitors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL MOVEMENT -->
+<section class="global" id="global">
+  <div class="global-header">
+    <div>
+      <div class="section-label">Geographic Spread</div>
+      <h2>A <em>Global</em><br>Liberation Cinema</h2>
+    </div>
+    <p class="global-desc">
+      While it was born in Latin America, Third Cinema was always a global proposition. Its principles and its urgency travelled — to Africa, the Arab world, the Caribbean, and into the diaspora communities of Europe and North America. Each region developed its own inflection of the same fundamental demand.
+    </p>
+  </div>
+  <div class="regions-grid">
+    <div class="region-card">
+      <div class="region-flag">Latin America</div>
+      <div class="region-name">The Birthplace</div>
+      <p class="region-desc">Argentina, Cuba, and Brazil were the intellectual and filmmaking centres of Third Cinema in the 1960s and 70s. The Cuban Revolution of 1959 created material conditions for a genuinely revolutionary cinema institution (ICAIC). Argentina's Cine Liberación produced its masterwork under military dictatorship.</p>
+      <div class="region-films">
+        <span class="region-film-tag">La hora de los hornos (1968)</span>
+        <span class="region-film-tag">Tire Die (1958)</span>
+        <span class="region-film-tag">Deus e o Diabo (1964)</span>
+        <span class="region-film-tag">Lucía (1968)</span>
+      </div>
+    </div>
+    <div class="region-card">
+      <div class="region-flag">Africa</div>
+      <div class="region-name">Pan-African Cinema</div>
+      <p class="region-desc">The Niamey Manifesto codified the goals of a pan-African cinema that refuses the representation of Africans through the "fascist" lens of filmmakers like Jacopetti. African filmmakers insisted on controlling their own images, their own distribution, and their own funding — arguing that culture was inseparable from political sovereignty.</p>
+      <div class="region-films">
+        <span class="region-film-tag">Soleil Ô (1967)</span>
+        <span class="region-film-tag">Yeelen (1987)</span>
+        <span class="region-film-tag">Sambizanga (1972)</span>
+      </div>
+    </div>
+    <div class="region-card">
+      <div class="region-flag">Black Britain</div>
+      <div class="region-name">Diasporic Voices</div>
+      <p class="region-desc">The Black Audio Film Collective emerged in the 1980s from the same theoretical soil as Third Cinema — insisting on the necessity of a Black-British filmmaking practice that contended with race, diaspora, and the legacies of colonialism within the borders of the former empire itself.</p>
+      <div class="region-films">
+        <span class="region-film-tag">Handsworth Songs (1986)</span>
+        <span class="region-film-tag">Territories (1984)</span>
+        <span class="region-film-tag">Testament (1988)</span>
+      </div>
+    </div>
+    <div class="region-card">
+      <div class="region-flag">Palestine</div>
+      <div class="region-name">Cinema of Resistance</div>
+      <p class="region-desc">The Palestinian Cinema Group saw film as a necessary weapon in the struggle for national liberation — not merely documentation, but active propaganda in the strongest sense: images made in solidarity with a people's right to exist and to represent themselves.</p>
+      <div class="region-films">
+        <span class="region-film-tag">Kafr Kassem (1975)</span>
+        <span class="region-film-tag">The Milkmaid (1977)</span>
+        <span class="region-film-tag">Wedding in Galilee (1987)</span>
+      </div>
+    </div>
+    <div class="region-card">
+      <div class="region-flag">Caribbean</div>
+      <div class="region-name">FeCAViP</div>
+      <p class="region-desc">The Federación del Cine del Caribe y Afroamérica (FeCAViP) extended Third Cinema's decolonial framework into the Caribbean — a region uniquely defined by plantation slavery, European colonialism, and the ongoing cultural imperialism of North American media production.</p>
+      <div class="region-films">
+        <span class="region-film-tag">The Harder They Come (1972)</span>
+        <span class="region-film-tag">Sugar Cane Alley (1983)</span>
+      </div>
+    </div>
+    <div class="region-card">
+      <div class="region-flag">Bolivia</div>
+      <div class="region-name">Indigenous Cinema</div>
+      <p class="region-desc">The Ukamau Group's cinema is unique within Third Cinema in its centering of indigenous Andean communities as the primary subject and audience of its films — developing formal strategies (long takes, communal address, collective memory) derived from indigenous cultural forms rather than European cinema.</p>
+      <div class="region-films">
+        <span class="region-film-tag">Blood of the Condor (1969)</span>
+        <span class="region-film-tag">The Principal Enemy (1974)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources" id="resources">
+  <div class="section-label">Study Materials</div>
+  <h2>Essential <em>Resources</em></h2>
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="resource-type">Manifesto Collection</div>
+      <div class="resource-title">Third Cinemas: Colonialism, Decolonization, and Postcolonialism</div>
+      <p class="resource-desc">The definitive anthology of Third Cinema manifestos, containing primary texts from Latin America, Africa, the Caribbean, Palestine, and Black Britain — with critical introductions to each movement.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Essential Film</div>
+      <div class="resource-title">La Hora de los Hornos (1968)</div>
+      <p class="resource-desc">Solanas and Getino's four-hour masterwork — simultaneously documentary, essay, and political weapon. Designed to be screened in segments, with pauses for discussion. The model for what Third Cinema can be.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Critical Text</div>
+      <div class="resource-title">25 Years of the New Latin American Cinema</div>
+      <p class="resource-desc">Edited by Michael Chanan, this collection remains the most comprehensive survey of the theoretical foundations of Third Cinema, including English translations of all major manifestos.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">Theory</div>
+      <div class="resource-title">The Wretched of the Earth</div>
+      <p class="resource-desc">Frantz Fanon's foundational text on decolonization is cited in almost every Third Cinema manifesto. His arguments about violence, consciousness, and liberation underpin the entire movement's theoretical framework.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMIT -->
+<section class="submit" id="submit">
+  <div class="section-label">Join the Network</div>
+  <h2>Submit Your <em>Work</em></h2>
+  <p>The Third Cinema Network is a living collective. We screen films, publish manifestos, and organise screenings outside commercial exhibition — in community centres, universities, union halls, and online. If your work is in the tradition of liberation cinema, we want to hear from you.</p>
+  <div class="submit-form">
+    <input type="email" placeholder="Your email address" />
+    <button type="button">Join Network →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Third <em>Cinema</em> Network</div>
+      <p class="footer-tagline">A platform built on the theoretical foundations of Solanas, Getino, Birri, Rocha, Espinosa, Sanjinés, and all who have used the camera as a weapon of liberation.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Manifestos</h4>
+      <ul>
+        <li><a href="#">Cinema & Underdevelopment</a></li>
+        <li><a href="#">Aesthetics of Hunger</a></li>
+        <li><a href="#">For an Imperfect Cinema</a></li>
+        <li><a href="#">Towards a Third Cinema</a></li>
+        <li><a href="#">Niamey Manifesto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Movements</h4>
+      <ul>
+        <li><a href="#">Cinema Novo (Brazil)</a></li>
+        <li><a href="#">Cine Liberación (Argentina)</a></li>
+        <li><a href="#">ICAIC (Cuba)</a></li>
+        <li><a href="#">Ukamau Group (Bolivia)</a></li>
+        <li><a href="#">Black Audio (UK)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Film Screenings</a></li>
+        <li><a href="#">Study Archive</a></li>
+        <li><a href="#">Submit Work</a></li>
+        <li><a href="#">Network Directory</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Third Cinema Network — Cinema of Liberation</span>
+    <span>"We must discuss, we must invent." — Frantz Fanon</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  document.querySelector('.submit-form button').addEventListener('click', function() {
+    const input = this.previousElementSibling;
+    if (input.value.trim()) {
+      this.textContent = 'Subscribed ✓';
+      this.style.background = '#0d0d0b';
+      this.style.color = '#f4f0e8';
+      input.value = '';
+      input.placeholder = 'Welcome to the network.';
+    }
+  });
+</script>
+
+</body>
+</html>
